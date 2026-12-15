@@ -52,6 +52,14 @@ Credit utilization and average monthly payment ranked highest. All four engineer
 
 ![Ranked importance of the 20 selected features](reports/figures/feature_importances_cleaned.png)
 
+## Explaining individual predictions with SHAP
+
+For the first 100 validation customers, I used SHAP to examine what pushed the predicted probability of default up or down. The latest payment status ranked first by mean absolute contribution. All four engineered features appeared in the top five, alongside that payment status.
+
+![SHAP contributions to predicted default for 100 validation customers](reports/figures/shap_summary_plot.png)
+
+Each dot represents one customer. Points to the right increased the model's default prediction relative to its baseline. Color shows the feature value, with red for higher values and blue for lower ones. The ranking describes this subset and may differ across samples.
+
 ## Run locally
 
 Tested on Windows with Python 3.12. Install the Python and Jupyter extensions in VS Code.
@@ -59,8 +67,8 @@ Tested on Windows with Python 3.12. Install the Python and Jupyter extensions in
 1. Clone [the repository](https://github.com/erenkilicc077/fintech-credit-risk-prediction) and open its root folder in VS Code.
 2. Create a virtual environment with `py -3.12 -m venv .venv`. Install dependencies with `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`.
 3. Check for `data/raw/default of credit card clients.xls`. If absent, download the UCI archive linked above and extract the original Excel file to that path.
-4. Ensure `reports/figures/` exists. Open the notebook and select the project's Python 3.12 environment as the kernel. The notebook expects the working directory to be `notebooks/`.
-5. Restart the kernel and run all cells in order. This reruns cross-validation and grid search and regenerates the figures.
+4. Ensure `models/` and `reports/figures/` exist. Open the notebook and select the project's Python 3.12 environment as the kernel. The notebook expects the working directory to be `notebooks/`.
+5. Restart the kernel and run all cells in order. This reruns cross-validation and grid search and regenerates the figures, including the SHAP summary. The fitted pipeline is saved locally as `models/credit_risk_model.joblib` and is excluded from Git.
 
 ## Next experiments
 
