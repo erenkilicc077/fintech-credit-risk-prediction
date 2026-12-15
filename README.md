@@ -70,6 +70,32 @@ Tested on Windows with Python 3.12. Install the Python and Jupyter extensions in
 4. Ensure `models/` and `reports/figures/` exist. Open the notebook and select the project's Python 3.12 environment as the kernel. The notebook expects the working directory to be `notebooks/`.
 5. Restart the kernel and run all cells in order. This reruns cross-validation and grid search and regenerates the figures, including the SHAP summary. The fitted pipeline is saved locally as `models/credit_risk_model.joblib` and is excluded from Git.
 
+## Local Turkish dashboard
+
+After training the notebook pipeline, run the following from the project root in PowerShell. Only load a model you trained or trust. The dashboard uses a separate environment.
+
+```powershell
+py -3.12 -m venv .venv-ai
+.\.venv-ai\Scripts\python.exe -m pip install -r requirements-ai.txt
+.\start.cmd
+```
+
+Open [Risk Lab](http://127.0.0.1:8510). Choose a synthetic profile, edit its monthly amounts or status codes, and inspect the next-month score and individual SHAP contributions. The interface orders months from April to September and reverses them for the pipeline. The waterfall groups the 15 smaller contributions into one step. Its reference is the explainer's expected output. The demonstration threshold is 50%. Scores are uncalibrated. Demographic inputs are fixed across presets. No fairness evaluation has been performed. Use synthetic data only.
+
+### Optional offline report
+
+Request access to [BILGEM-AI/Bilge-embedding-1B](https://huggingface.co/BILGEM-AI/Bilge-embedding-1B) and review its license and custom code. Install Ollama locally. Run the following once with internet access.
+
+```powershell
+.\.venv-ai\Scripts\hf.exe auth login
+.\.venv-ai\Scripts\hf.exe download BILGEM-AI/Bilge-embedding-1B --revision fe80faa4a8fbf0844916e9e6933da7984f9ec229
+ollama pull qwen3:8b
+```
+
+Keep Ollama running locally and select **Yerel rapor oluştur**. Bilge embeds nine Turkish project notes on CPU. Cosine similarity retrieves three using the top SHAP labels. Qwen3 8B selects one note using a constrained response through the Ollama loopback API. Python formats the figures and contribution directions. Review the selected note for relevance. The score and chart work independently of both language models. No credentials or model weights are included. This is an independent educational project.
+
+Run `.\.venv-ai\Scripts\python.exe -m unittest discover -s tests` to check month order, engineered features and SHAP consistency. Restart Streamlit after source edits.
+
 ## Next experiments
 
 Compare class weights and decision thresholds on development data, then evaluate the chosen approach on a fresh holdout. Repeat the comparison without the engineered features to measure their contribution to predictive performance.

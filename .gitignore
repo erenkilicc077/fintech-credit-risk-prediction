@@ -24,3 +24,7 @@ data/processed/
 # Operating system
 .DS_Store
 Thumbs.db
+# Local AI environment and secrets
+.venv-ai/
+.streamlit/secrets.toml
+.pytest_cache/

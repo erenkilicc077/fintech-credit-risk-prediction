@@ -1,0 +1,9 @@
+Ödeme durumu|Son ayın ödeme durumu yakın dönemdeki gecikmeyi yansıtır. Pozitif kodlar gecikme süresini ay olarak gösterir.
+Gecikme sıklığı|Gecikmeli ay sayısı, altı aylık geçmişte pozitif ödeme durumuna sahip ayları sayar. Aynı gecikme art arda birkaç ekstreye yansıyabilir.
+Gecikme süresi|En uzun gecikme, altı ay içindeki en yüksek pozitif gecikme kodudur. Gecikmeli ayların toplamından farklıdır.
+Limit kullanımı|Limit kullanım oranı son ekstre bakiyesinin kredi limitine bölümüdür. Bakiye limiti aşarsa oran yüzde yüzü geçebilir.
+Kredi limiti|Kredi limiti kart için tanımlanan tutardır. Tek başına müşterinin gelirini veya ödeme gücünü göstermez.
+Ödeme tutarları|Ortalama ödeme, sıfır ödemeler dahil altı aylık ödeme tutarlarının ortalamasıdır. Tek bir ayın ödemesi bu ortalamadan farklı olabilir.
+Ekstre bakiyesi|Ekstre bakiyesi ilgili ayda kart hesabına yansıyan tutardır. Ödenen tutar ayrı bir değişkendir.
+Model yorumu|SHAP katkıları tahmini modelin referans değerine göre açıklar. Bir değişkenin katkısı nedensellik göstermez.
+Demografik kodlar|Eğitim ve cinsiyet gibi demografik kodlar geçmiş verideki örüntüleri yansıtabilir. Bu model için grup bazında adalet değerlendirmesi yapılmadı.
