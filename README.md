@@ -99,3 +99,10 @@ Run `.\.venv-ai\Scripts\python.exe -m unittest discover -s tests` to check month
 ## Next experiments
 
 Compare class weights and decision thresholds on development data, then evaluate the chosen approach on a fresh holdout. Repeat the comparison without the engineered features to measure their contribution to predictive performance.
+
+
+## Acknowledgements
+
+**[Built with Bilge](https://bilge.gov.tr/license)**
+
+The optional local report uses BILGEM-AI/Bilge-embedding-1B to retrieve relevant project notes and Qwen3 8B via Ollama to select an explanation. This is an independent educational project.
